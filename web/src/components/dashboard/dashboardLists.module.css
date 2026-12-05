@@ -1,0 +1,288 @@
+.studyPath {
+  position: relative;
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pathGrid::before {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 50%;
+  border-left: 2px dashed var(--ll-path);
+  content: "";
+}
+
+.pathCard {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1rem 1rem 2.8rem;
+  border-radius: var(--ll-radius-block);
+  background: var(--ll-canvas);
+}
+
+.pathGrid > .pathCard:nth-child(even) {
+  transform: translateY(1.25rem);
+}
+
+.pathNumber {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--ll-chrome);
+  color: var(--ll-on-chrome);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.pathTitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.pathMeta {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: 0.75rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  padding: 0.5rem 0.75rem;
+  color: var(--ll-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table td {
+  padding: 0.85rem 0.75rem;
+  border-top: 1.5px solid var(--ll-divider);
+  overflow-wrap: break-word;
+  hyphens: manual;
+  vertical-align: middle;
+}
+
+.tableTitleLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.uploadCategory {
+  color: var(--ll-muted);
+  font-size: var(--ll-font-label);
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ll-space-sm);
+}
+
+.inlineError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ll-space-sm);
+  padding: 1rem;
+  border-radius: var(--ll-radius-block);
+  background: var(--ll-danger-bg);
+  color: var(--ll-danger);
+}
+
+.inlineError p {
+  margin: 0;
+}
+
+.tableSkeleton {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.skeletonRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+}
+
+.updateList {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.updateCard {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border-radius: var(--ll-radius-block);
+  background: var(--ll-field);
+}
+
+.updateType {
+  color: var(--ll-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.updateTitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.updateBody {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: 0.8125rem;
+}
+
+.contributors {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contributor {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.1rem 0;
+}
+
+.avatar {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.tintSky {
+  background: var(--ll-sky);
+}
+.tintMint {
+  background: var(--ll-mint);
+}
+.tintLilac {
+  background: var(--ll-lilac);
+}
+.tintButter {
+  background: var(--ll-butter);
+}
+.tintPeach {
+  background: var(--ll-peach);
+}
+
+.contributorText {
+  display: grid;
+  min-width: 0;
+}
+
+.contributorText strong {
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contributorText small {
+  color: var(--ll-muted);
+  font-size: 0.75rem;
+}
+
+.empty {
+  margin: 0;
+  padding: 1rem;
+  border: 1.5px dashed var(--ll-dashed);
+  border-radius: var(--ll-radius-block);
+  color: var(--ll-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 719px) {
+  .pathGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pathGrid::before {
+    left: 1.7rem;
+  }
+
+  .pathGrid > .pathCard:nth-child(even) {
+    transform: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    padding: 0.75rem 0;
+    border-top: 1.5px solid var(--ll-divider);
+  }
+
+  .table td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .table td:last-child {
+    text-align: left;
+  }
+
+  .table td[data-label]::before {
+    display: inline-block;
+    width: 5.5rem;
+    color: var(--ll-muted);
+    content: attr(data-label);
+    font-size: 0.75rem;
+  }
+}

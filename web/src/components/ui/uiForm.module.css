@@ -1,0 +1,72 @@
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--ll-border);
+  border-radius: var(--ll-radius-field);
+  background: var(--ll-canvas);
+  color: var(--ll-ink);
+  transition: border-color var(--ll-motion);
+}
+
+.textarea {
+  min-height: 7rem;
+  padding: 0.85rem 1rem;
+  resize: vertical;
+}
+
+.select {
+  padding-right: 2.5rem;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--ll-ink);
+  outline: none;
+}
+
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"],
+.select[aria-invalid="true"] {
+  border-color: var(--ll-danger);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: 0.8125rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--ll-danger);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.checkboxRow {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9375rem;
+}
+
+.checkboxRow input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ll-ink);
+}

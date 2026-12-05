@@ -1,0 +1,49 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.serverError {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ll-radius-field);
+  background: var(--ll-danger-bg);
+  color: var(--ll-danger);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ll-radius-field);
+  background: var(--ll-butter);
+  font-size: 0.9375rem;
+}
+
+.success {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ll-radius-field);
+  background: var(--ll-mint);
+  font-size: 0.9375rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--ll-muted);
+  font-size: 0.875rem;
+}

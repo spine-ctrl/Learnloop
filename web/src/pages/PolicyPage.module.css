@@ -1,0 +1,57 @@
+.page {
+  display: grid;
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  gap: 1rem;
+  padding: 1rem 0 3rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: var(--ll-font-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ll-font-page);
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: 1.0625rem;
+}
+
+.section {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--ll-border);
+}
+
+.section h2 {
+  margin: 0;
+  font-size: var(--ll-font-section);
+}
+
+.section p {
+  margin: 0;
+  color: var(--ll-muted);
+}
+
+.footer {
+  margin: 1rem 0 0;
+  color: var(--ll-muted);
+}
+
+.footer a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

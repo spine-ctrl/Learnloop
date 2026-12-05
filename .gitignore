@@ -1,0 +1,50 @@
+# Environment and secrets (keep the example template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / web build
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Local runtime / data
+backend/uploads/
+backend/instance/
+.test-pg/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Project docs / personal notes (not source code)
+PROGRESS.md
+BLUEPRINT.md
+BLUEPRINT-SUMMARY.md
+LEARNLOOP_OPENCODE_CONTEXT.md
+API.md
+design/

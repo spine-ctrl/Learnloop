@@ -1,0 +1,188 @@
+.impactPanel {
+  container-name: impact;
+  container-type: inline-size;
+}
+
+.impactBody {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  width: 7.5rem;
+  height: 7.5rem;
+  flex: 0 0 7.5rem;
+  place-items: center;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--ll-field);
+  stroke-width: 10;
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--ll-chrome);
+  stroke-linecap: round;
+  stroke-width: 10;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ringFill {
+    transition: stroke-dashoffset 400ms ease;
+  }
+}
+
+.ringValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.impactCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.impactLevel {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.impactNote {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: 0.875rem;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.bars {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.65rem;
+  min-height: 8rem;
+}
+
+.barGroup {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.bar {
+  width: 100%;
+  max-width: 2.25rem;
+  border-radius: var(--ll-radius-pill) var(--ll-radius-pill) 0.5rem 0.5rem;
+  background: var(--ll-sky);
+}
+
+.barLast {
+  background: var(--ll-chrome);
+}
+
+.barValue {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.barLabel {
+  color: var(--ll-muted);
+  font-size: 0.6875rem;
+}
+
+.subjectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.subjectCard {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: var(--ll-radius-card);
+  container-type: inline-size;
+}
+
+.subjectIcon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--ll-surface-translucent);
+  place-items: center;
+}
+
+.subjectName {
+  margin: 0;
+  padding-right: 2.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.subjectMeta {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: 0.8125rem;
+}
+
+.progressTrack {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: var(--ll-radius-pill);
+  background: var(--ll-surface-translucent);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: var(--ll-radius-pill);
+  background: var(--ll-chrome);
+}
+
+@container impact (max-width: 16rem) {
+  .impactBody {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@container (max-width: 200px) {
+  .subjectIcon {
+    position: static;
+  }
+
+  .subjectName {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 719px) {
+  .subjectGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

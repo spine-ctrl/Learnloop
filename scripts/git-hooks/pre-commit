@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+is_allowlisted() {
+  local path="$1"
+  case "$path" in
+    README.md|AGENTS.md|LICENSE|.gitignore|.env.example|Makefile|requirements.txt) return 0 ;;
+    scripts/*) return 0 ;;
+    web/src/*|web/public/*) return 0 ;;
+    web/index.html|web/package.json|web/package-lock.json|web/tsconfig.json|web/tsconfig.*.json|web/vite.config.*|web/eslint.config.*|web/.eslintrc|web/.eslintrc.*) return 0 ;;
+    backend/migrations/*|backend/tests/*|backend/pyproject.toml|backend/alembic.ini|backend/requirements*.txt) return 0 ;;
+    backend/*.py|backend/*/*.py|backend/*/*/*.py|backend/*/*/*/*.py|backend/*/*/*/*/*.py|backend/*/*/*/*/*/*.py) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR)
+if [ ${#staged[@]} -eq 0 ]; then
+  echo "pre-commit: no staged files."
+  exit 0
+fi
+
+fail=0
+echo "pre-commit: checking ${#staged[@]} staged file(s)..."
+
+bad_paths=()
+large_paths=()
+secret_paths=()
+personal_paths=()
+
+for path in "${staged[@]}"; do
+  if ! is_allowlisted "$path"; then
+    bad_paths+=("$path")
+  fi
+  if [ -f "$path" ]; then
+    size=$(wc -c < "$path")
+    if [ "$size" -gt 2097152 ]; then
+      large_paths+=("$path (${size} bytes)")
+    fi
+  fi
+done
+
+secret_regex='(-----BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|sk_live_[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{20,})'
+assign_regex='(SECRET|PASSWORD|API_KEY|TOKEN|PRIVATE_KEY)[[:space:]]*[:=][[:space:]]*["'\''"]?([A-Za-z0-9_./+=-]{12,})["'\''"]?'
+u="sakshamsinghnikumbh03"; d="gmail.com"; hp="/home"; hu="spine"
+personal_regex="(${u}@${d}|${hp}/${hu})"
+
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
+
+for path in "${staged[@]}"; do
+  content=$(git show ":$path" 2>/dev/null || true)
+  [ -z "$content" ] && continue
+  if printf '%s' "$content" | grep -nE "$secret_regex" >"$tmpdir/secret_hits.txt" 2>/dev/null; then
+    secret_paths+=("$path (secret pattern)")
+  fi
+  if printf '%s' "$content" | grep -nE "$assign_regex" | grep -vE '(REPLACE|CHANGEME|YOUR_|EXAMPLE|PLACEHOLDER|<|xxx|TODO|dummy|test-secret|local-dev-secret)' >"$tmpdir/assign_hits.txt" 2>/dev/null; then
+    if [ "$path" != ".env.example" ]; then
+      secret_paths+=("$path (credential assignment)")
+    fi
+  fi
+  if printf '%s' "$content" | grep -nE "$personal_regex" >"$tmpdir/personal_hits.txt" 2>/dev/null; then
+    if [[ "$path" != scripts/git-hooks/* ]]; then
+      personal_paths+=("$path (personal data)")
+    fi
+  fi
+done
+
+if command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: running gitleaks..."
+  if ! gitleaks protect --staged --redact >"$tmpdir/gitleaks.out" 2>&1; then
+    echo "pre-commit: gitleaks found a potential secret:"
+    cat "$tmpdir/gitleaks.out"
+    fail=1
+  fi
+else
+  echo "pre-commit: gitleaks not installed; using regex scan only."
+fi
+
+if [ ${#bad_paths[@]} -gt 0 ]; then
+  echo "pre-commit: BLOCKED. These staged paths are outside the allowlist:"
+  printf '  - %s\n' "${bad_paths[@]}"
+  fail=1
+fi
+if [ ${#large_paths[@]} -gt 0 ]; then
+  echo "pre-commit: BLOCKED. These staged files are larger than 2 MB:"
+  printf '  - %s\n' "${large_paths[@]}"
+  fail=1
+fi
+if [ ${#secret_paths[@]} -gt 0 ]; then
+  echo "pre-commit: BLOCKED. Possible secret detected:"
+  printf '  - %s\n' "${secret_paths[@]}"
+  fail=1
+fi
+if [ ${#personal_paths[@]} -gt 0 ]; then
+  echo "pre-commit: BLOCKED. Possible personal data detected:"
+  printf '  - %s\n' "${personal_paths[@]}"
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: commit refused. Fix the issue, then stage and commit again."
+  exit 1
+fi
+
+echo "pre-commit: OK."
