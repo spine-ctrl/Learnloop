@@ -6,7 +6,7 @@ from typing import Iterable
 from sqlalchemy import func, select
 
 from app.db import session_scope
-from app.models import Download, Profile, Resource, Search, User, View
+from app.models import Download, Profile, Report, Resource, Search, User, View
 
 WINDOW_DAYS = 14
 TOP_LIMIT = 5
@@ -115,8 +115,54 @@ def overview() -> dict:
             )
             .limit(TOP_LIMIT)
         ).all()
+        totals = {
+            "pending_reviews": int(
+                database_session.scalar(
+                    select(func.count())
+                    .select_from(Resource)
+                    .where(
+                        Resource.status == "pending",
+                        Resource.deleted_at.is_(None),
+                    )
+                )
+                or 0
+            ),
+            "open_reports": int(
+                database_session.scalar(
+                    select(func.count())
+                    .select_from(Report)
+                    .where(Report.status.in_(("open", "reviewing")))
+                )
+                or 0
+            ),
+            "published_resources": int(
+                database_session.scalar(
+                    select(func.count())
+                    .select_from(Resource)
+                    .where(
+                        Resource.status == "published",
+                        Resource.deleted_at.is_(None),
+                    )
+                )
+                or 0
+            ),
+            "contributors": int(
+                database_session.scalar(
+                    select(func.count(func.distinct(Resource.owner_id)))
+                    .select_from(Resource)
+                    .join(User, User.id == Resource.owner_id)
+                    .where(
+                        Resource.status == "published",
+                        Resource.deleted_at.is_(None),
+                        User.deleted_at.is_(None),
+                    )
+                )
+                or 0
+            ),
+        }
 
     return {
+        "totals": totals,
         "views_over_time": day_counts(views, start, "views"),
         "downloads_over_time": day_counts(downloads, start, "downloads"),
         "top_resources": [

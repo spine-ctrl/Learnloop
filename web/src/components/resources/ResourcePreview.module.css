@@ -1,0 +1,111 @@
+.videoCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-lilac);
+}
+
+.play {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ll-chrome);
+  color: var(--ll-on-chrome);
+}
+
+.videoCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--ll-muted);
+  font-size: var(--ll-font-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.videoTitle {
+  margin: 0;
+  font-size: var(--ll-font-section);
+  overflow-wrap: break-word;
+}
+
+.videoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  color: var(--ll-ink);
+  font-weight: 600;
+}
+
+.downloadOnly {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-butter);
+}
+
+.downloadTitle {
+  margin: 0;
+  font-size: var(--ll-font-card);
+}
+
+.downloadText {
+  margin: 0.35rem 0 0;
+  color: var(--ll-muted);
+}
+
+.previewFrame {
+  overflow: hidden;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+
+.previewFrame iframe {
+  display: block;
+  width: 100%;
+  height: min(70vh, 640px);
+  border: 0;
+}
+
+.imageFrame {
+  overflow: hidden;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+
+.imageFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  object-fit: contain;
+}
+
+@media (max-width: 719px) {
+  .videoCard,
+  .downloadOnly {
+    align-items: flex-start;
+    padding: 1.15rem;
+  }
+
+  .play {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+}

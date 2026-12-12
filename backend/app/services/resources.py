@@ -24,6 +24,9 @@ METADATA_FIELDS = (
     "category_id",
 )
 REVIEWABLE_STATUSES = {"published", "needs_changes", "rejected", "hidden"}
+MY_UPLOAD_STATUSES = frozenset(
+    {"pending", "published", "needs_changes", "rejected", "hidden", "draft"}
+)
 
 
 def storage():
@@ -167,10 +170,12 @@ def get_resource(resource_id: UUID, viewer_id: UUID | None, viewer_role: str) ->
 
 
 def list_my_uploads(
-    owner_id: UUID, page: int, page_size: int
+    owner_id: UUID, page: int, page_size: int, status: str | None = None
 ) -> tuple[list[dict], dict]:
     with session_scope() as database_session:
-        conditions = (Resource.owner_id == owner_id, Resource.deleted_at.is_(None))
+        conditions = [Resource.owner_id == owner_id, Resource.deleted_at.is_(None)]
+        if status is not None:
+            conditions.append(Resource.status == status)
         total = int(
             database_session.scalar(
                 select(func.count()).select_from(Resource).where(*conditions)

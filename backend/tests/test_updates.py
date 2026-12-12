@@ -151,3 +151,56 @@ def test_updates_panel_and_page_share_pagination_and_order(api) -> None:
         "data"
     ]["updates"]
     assert dashboard[:2] == first["data"]
+
+
+def test_updates_can_be_filtered_by_type(api) -> None:
+    user_id = register_verified(api, "updates-filter@example.test")
+    add_announcement(
+        "Filtered announcement",
+        "all",
+        publish_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+    )
+    resource = published_link(api, "Filtered review")
+    add_review(user_id, resource["id"], datetime(2026, 2, 2, tzinfo=timezone.utc))
+    links = [published_link(api, f"Filtered upload {index}") for index in range(1, 3)]
+    set_stats(links[0]["id"], published_at=moment(3))
+
+    announcements = updates(api, user_id, "?type=announcement")
+    assert [item["title"] for item in announcements["data"]] == [
+        "Filtered announcement"
+    ]
+    assert announcements["meta"]["total"] == 1
+
+    reviews = updates(api, user_id, "?type=review")
+    assert [item["type"] for item in reviews["data"]] == ["review"]
+
+    milestones = updates(api, user_id, "?type=milestone")
+    assert {item["type"] for item in milestones["data"]} == {"milestone"}
+
+    rejected = api(
+        "GET", "/api/v1/me/updates?type=nope", headers=as_user(user_id)
+    )
+    assert rejected.status_code == 422
+    assert rejected.get_json()["errors"][0]["field"] == "type"
+
+
+def test_update_count_tracks_marking_updates_seen(api) -> None:
+    user_id = register_verified(api, "updates-count@example.test")
+    add_announcement(
+        "Counted announcement",
+        "all",
+        publish_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+    )
+    resource = published_link(api, "Counted upload")
+    add_review(user_id, resource["id"], datetime(2026, 2, 2, tzinfo=timezone.utc))
+
+    def count() -> int:
+        response = api("GET", "/api/v1/me/updates/count", headers=as_user(user_id))
+        assert response.status_code == 200, response.get_json()
+        return response.get_json()["data"]["count"]
+
+    assert count() == 3
+    seen = api("POST", "/api/v1/me/updates/seen", headers=as_user(user_id))
+    assert seen.status_code == 200
+    assert seen.get_json()["data"]["count"] == 0
+    assert count() == 0

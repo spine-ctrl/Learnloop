@@ -87,3 +87,11 @@ class DashboardResponseSchema(Schema):
 class UpdateListSchema(Schema):
     data = fields.Nested(UpdateSchema, many=True)
     meta = fields.Nested(PaginationSchema)
+
+
+class UpdateCountSchema(Schema):
+    count = fields.Integer()
+
+
+class UpdateCountResponseSchema(Schema):
+    data = fields.Nested(UpdateCountSchema)

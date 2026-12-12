@@ -119,7 +119,16 @@ def delete_resource(resource_id: UUID) -> dict:
 def my_uploads() -> dict:
     context = require_user()
     page, page_size = parse_paging(request.args)
-    data, meta = resources.list_my_uploads(context.user.id, page, page_size)
+    status = str(request.args.get("status") or "").strip() or None
+    if status is not None and status not in resources.MY_UPLOAD_STATUSES:
+        raise ApiError(
+            422,
+            "VALIDATION_FAILED",
+            "Validation failed",
+            "Choose a valid upload status.",
+            errors=[{"field": "status", "message": "Unknown upload status."}],
+        )
+    data, meta = resources.list_my_uploads(context.user.id, page, page_size, status)
     return {"data": data, "meta": meta}
 
 

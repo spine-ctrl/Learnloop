@@ -7,9 +7,13 @@ import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import IconSearch from "@tabler/icons-react/icons/IconSearch";
 import IconShieldCheck from "@tabler/icons-react/icons/IconShieldCheck";
 import IconUser from "@tabler/icons-react/icons/IconUser";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { getUpdateCount } from "../api/updates";
 import { useAuth } from "../auth/AuthProvider";
-import { initialsFor } from "../lib/format";
+import { FeedbackDialog } from "../components/feedback/FeedbackDialog";
+import { AccountMenu } from "./AccountMenu";
 import styles from "./AppShell.module.css";
 import chrome from "./AppShellChrome.module.css";
 import mobile from "./AppShellMobile.module.css";
@@ -83,21 +87,10 @@ function SignedOutActions() {
 }
 
 function SignedInActions() {
-  const { me } = useAuth();
-  const name = me?.profile.display_name ?? "Learner";
-  const detail = me?.user.role === "student" ? "Student" : me?.user.role;
   return (
     <div className={chrome.actions}>
       <LinkToUpload />
-      <NavLink to="/settings" className={chrome.userChip} aria-label="Open settings">
-        <span className={`${chrome.avatar} ${chrome[`tint-${me?.profile.avatar_tint ?? "mint"}`]}`}>
-          {initialsFor(name)}
-        </span>
-        <span className={chrome.userText}>
-          <strong>{name}</strong>
-          <small>{detail}</small>
-        </span>
-      </NavLink>
+      <AccountMenu />
     </div>
   );
 }
@@ -115,7 +108,9 @@ function Bell({ count }: { count: number }) {
   return (
     <NavLink to="/updates" className={chrome.bell} aria-label="Updates">
       <IconBell size={22} aria-hidden="true" />
-      {count > 0 ? <span className={chrome.badge}>{count}</span> : null}
+      {count > 0 ? (
+        <span className={chrome.badge}>{count > 99 ? "99+" : count}</span>
+      ) : null}
     </NavLink>
   );
 }
@@ -167,8 +162,18 @@ function MobileNav({ staff, signedIn }: { staff: boolean; signedIn: boolean }) {
 
 export function AppShell() {
   const { status, me } = useAuth();
+  const location = useLocation();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const signedIn = status === "signed-in";
   const staff = me?.user.role === "moderator" || me?.user.role === "admin";
+  const updateCount = useQuery({
+    queryKey: ["updates-count"],
+    queryFn: ({ signal }) => getUpdateCount(signal),
+    enabled: signedIn,
+    retry: false,
+    staleTime: 60_000,
+  });
+  const count = updateCount.data ?? 0;
 
   return (
     <div className={styles.frame}>
@@ -179,7 +184,7 @@ export function AppShell() {
           <IconSearch size={22} aria-hidden="true" />
         </NavLink>
         <div className={chrome.right}>
-          <Bell count={0} />
+          <Bell count={count} />
           {signedIn ? <SignedInActions /> : <SignedOutActions />}
         </div>
       </header>
@@ -195,9 +200,17 @@ export function AppShell() {
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/guidelines">Guidelines</Link>
+            <button type="button" onClick={() => setFeedbackOpen(true)}>
+              Feedback
+            </button>
           </nav>
         </footer>
       </main>
+      <FeedbackDialog
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        page={location.pathname}
+      />
 
       <MobileNav staff={staff} signedIn={signedIn} />
     </div>

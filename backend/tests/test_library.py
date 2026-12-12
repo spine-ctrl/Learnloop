@@ -263,3 +263,32 @@ def test_collection_patch_visibility_and_delete_keep_saved_items(api) -> None:
     assert api("DELETE", f"/api/v1/me/collections/{collection_id}").status_code == 200
     assert saved_titles(api) == ["Patch Collection Resource"]
     assert data(api("GET", "/api/v1/me/collections")) == []
+
+
+def test_saved_items_filter_by_study_status(api) -> None:
+    register_verified(api, "library-filter@example.test")
+    first = published_link(api, "Filter First")
+    second = published_link(api, "Filter Second")
+    for resource in (first, second):
+        assert api("PUT", f"/api/v1/me/saved/{resource['id']}").status_code == 200
+    assert (
+        api(
+            "PUT",
+            f"/api/v1/me/saved/{second['id']}/study-status",
+            json={"status": "studied"},
+        ).status_code
+        == 200
+    )
+
+    studied = api("GET", "/api/v1/me/saved?study_status=studied")
+    assert studied.status_code == 200
+    assert [item["title"] for item in data(studied)] == ["Filter Second"]
+    assert studied.get_json()["meta"]["total"] == 1
+
+    to_study = api("GET", "/api/v1/me/saved?study_status=not_studied")
+    assert [item["title"] for item in data(to_study)] == ["Filter First"]
+    assert to_study.get_json()["meta"]["total"] == 1
+
+    invalid = api("GET", "/api/v1/me/saved?study_status=unknown")
+    assert invalid.status_code == 422
+    assert invalid.get_json()["errors"][0]["field"] == "study_status"

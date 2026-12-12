@@ -51,13 +51,25 @@
   gap: 0.25rem 1.1rem;
 }
 
-.footer a {
+.footer a,
+.footer button {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.footer button:focus-visible {
+  outline: var(--ll-focus-ring);
+  outline-offset: 2px;
 }
 
 @keyframes pulse {

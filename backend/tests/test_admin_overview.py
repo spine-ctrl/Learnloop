@@ -9,7 +9,7 @@ from resource_helpers import DESCRIPTION, LINK, category_id, set_stats
 
 from app.api.admin_overview import bp as admin_overview_bp
 from app.db import session_scope
-from app.models import Download, Profile, Resource, Search, User, View
+from app.models import Download, Profile, Report, Resource, Search, User, View
 
 
 def register(application, blueprint) -> None:
@@ -132,6 +132,12 @@ def test_overview_day_buckets_and_roles(admin_api) -> None:
     body = response.get_json()
     assert set(body) == {"data"}
     data = body["data"]
+    assert data["totals"] == {
+        "pending_reviews": 0,
+        "open_reports": 0,
+        "published_resources": 1,
+        "contributors": 1,
+    }
 
     views = data["views_over_time"]
     downloads = data["downloads_over_time"]
@@ -229,3 +235,39 @@ def test_overview_searches_and_no_result_gaps(admin_api) -> None:
         {"query": "beta", "searches": 1},
         {"query": "quantum", "searches": 1},
     ]
+
+
+def test_overview_totals_track_workload(admin_api) -> None:
+    admin = add_user("overview-totals-admin@example.test", "Admin", "admin")
+    contributor = add_user(
+        "overview-totals-contributor@example.test", "Contributor"
+    )
+    published = add_resource(contributor, "Totals Published Notes")
+    second = add_resource(contributor, "Totals Second Published Notes")
+    add_resource(contributor, "Totals Pending Notes", published=False)
+    add_resource(contributor, "Totals Removed Notes", deleted=True)
+
+    with session_scope() as database_session:
+        for resource_id, status in (
+            (published, "open"),
+            (second, "reviewing"),
+            (published, "resolved"),
+        ):
+            database_session.add(
+                Report(
+                    resource_id=UUID(resource_id),
+                    reporter_id=UUID(admin),
+                    reason="spam",
+                    status=status,
+                )
+            )
+        database_session.commit()
+
+    response = admin_api("GET", "/api/v1/admin/overview", headers=as_user(admin))
+    assert response.status_code == 200, response.get_json()
+    assert response.get_json()["data"]["totals"] == {
+        "pending_reviews": 1,
+        "open_reports": 2,
+        "published_resources": 2,
+        "contributors": 1,
+    }

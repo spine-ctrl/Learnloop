@@ -119,6 +119,19 @@ export async function apiSend<T>(
   });
 }
 
+export async function apiUpload<T>(
+  method: "POST" | "PATCH",
+  path: string,
+  form: FormData,
+): Promise<T> {
+  const token = await csrfToken();
+  return request<T>(path, {
+    method,
+    headers: { "X-CSRF-Token": token },
+    body: form,
+  });
+}
+
 export const apiPost = <T>(path: string, body?: unknown) =>
   apiSend<T>("POST", path, body);
 export const apiPatch = <T>(path: string, body?: unknown) =>

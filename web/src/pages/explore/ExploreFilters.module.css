@@ -1,0 +1,70 @@
+.panel {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-aside);
+}
+
+.head {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.reset {
+  padding: 0 0.75rem;
+}
+
+.group {
+  display: grid;
+  min-width: 0;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.two {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+}
+
+@media (max-width: 400px) {
+  .panel {
+    padding: 1.15rem;
+  }
+
+  .two,
+  .checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

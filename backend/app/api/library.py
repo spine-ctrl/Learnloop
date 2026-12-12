@@ -6,6 +6,7 @@ from flask import request
 from flask_smorest import Blueprint
 
 from app.core.auth import require_user
+from app.core.errors import ApiError
 from app.core.pagination import parse_paging
 from app.core.rate_limit import enforce_rate_limit
 from app.schemas.library import (
@@ -44,7 +45,21 @@ def limited(kind: str, limit: int, window: int):
 def saved_items() -> dict:
     context = require_user()
     page, page_size = parse_paging(request.args)
-    data, meta = library.list_saved(context.user.id, page, page_size)
+    study_status = request.args.get("study_status")
+    if study_status not in (None, "studied", "not_studied"):
+        raise ApiError(
+            422,
+            "VALIDATION_FAILED",
+            "Validation failed",
+            "Check the study status filter.",
+            errors=[
+                {
+                    "field": "study_status",
+                    "message": "Use studied or not_studied.",
+                }
+            ],
+        )
+    data, meta = library.list_saved(context.user.id, page, page_size, study_status)
     return {"data": data, "meta": meta}
 
 

@@ -28,7 +28,15 @@ class ContributorSchema(Schema):
     views = fields.Integer()
 
 
+class AdminTotalsSchema(Schema):
+    pending_reviews = fields.Integer()
+    open_reports = fields.Integer()
+    published_resources = fields.Integer()
+    contributors = fields.Integer()
+
+
 class AdminOverviewSchema(Schema):
+    totals = fields.Nested(AdminTotalsSchema)
     views_over_time = fields.Nested(DayCountSchema, many=True)
     downloads_over_time = fields.Nested(DayCountSchema, many=True)
     top_resources = fields.Nested(TopResourceSchema, many=True)

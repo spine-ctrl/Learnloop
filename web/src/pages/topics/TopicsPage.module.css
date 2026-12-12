@@ -1,0 +1,129 @@
+.page {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: 90rem;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.head {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: var(--ll-font-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ll-font-page);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.sub {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--ll-muted);
+  overflow-wrap: break-word;
+}
+
+.grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  min-height: 10rem;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.35rem;
+}
+
+.icon {
+  display: grid;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--ll-surface-soft);
+  place-items: center;
+}
+
+.cardTitle {
+  margin: 0;
+  padding-right: 2.8rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ll-muted);
+  font-size: 0.875rem;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.meta {
+  margin: 0.25rem 0 0;
+  color: var(--ll-muted);
+  font-size: 0.8125rem;
+}
+
+.cardLink {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ll-surface);
+  place-items: center;
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .page {
+    gap: 1.15rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    min-height: 8.5rem;
+  }
+}

@@ -258,3 +258,30 @@ def test_public_list_hides_unpublished_and_paginates(api, clean_client) -> None:
     detail = api("GET", f"/api/v1/resources/{hidden.id}")
     assert detail.status_code == 200
     assert detail.get_json()["data"]["status"] == "pending"
+
+
+def test_my_uploads_filters_by_status(api) -> None:
+    register_verified(api, "status-filter@example.test")
+    pending = upload_pdf(api, metadata={"title": "Waiting For Review"})
+    live = upload_pdf(api, metadata={"title": "Live Notes"})
+    publish(live["id"])
+
+    all_uploads = api("GET", "/api/v1/me/uploads?page_size=50")
+    assert all_uploads.status_code == 200
+    assert all_uploads.get_json()["meta"]["total"] == 2
+
+    pending_only = api("GET", "/api/v1/me/uploads?status=pending")
+    assert pending_only.status_code == 200
+    body = pending_only.get_json()
+    assert [item["id"] for item in body["data"]] == [pending["id"]]
+    assert body["meta"]["total"] == 1
+
+    live_only = api("GET", "/api/v1/me/uploads?status=published")
+    assert [item["id"] for item in live_only.get_json()["data"]] == [live["id"]]
+
+    empty = api("GET", "/api/v1/me/uploads?status=rejected")
+    assert empty.get_json()["data"] == []
+
+    bad = api("GET", "/api/v1/me/uploads?status=everything")
+    assert bad.status_code == 422
+    assert bad.get_json()["errors"][0]["field"] == "status"

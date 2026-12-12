@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -94,6 +94,12 @@ const uploadList = {
 function apiFetch(signedIn: boolean, categories = categoryList) {
   return vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
+    if (url.includes("/auth/csrf")) {
+      return jsonResponse({ data: { csrf_token: "test-token" } });
+    }
+    if (url.endsWith("/auth/logout")) {
+      return new Response(null, { status: 204 });
+    }
     if (url.includes("/auth/me")) {
       return signedIn ? jsonResponse(me) : jsonResponse(problem, 401);
     }
@@ -164,6 +170,26 @@ describe("LearnLoop routes", () => {
       await screen.findByRole("heading", { name: "Log in to keep studying." }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Log in" })).toBeInTheDocument();
+  });
+
+  it("lets a signed-in learner sign out from the account menu", async () => {
+    const fetchMock = apiFetch(true);
+    vi.stubGlobal("fetch", fetchMock);
+    renderApp("/dashboard");
+
+    await screen.findByRole("heading", { name: /Good morning/ });
+    fireEvent.click(screen.getByRole("button", { name: "Open account menu" }));
+    expect(
+      screen.getByRole("menuitem", { name: "Settings" }),
+    ).toHaveAttribute("href", "/settings");
+
+    fireEvent.click(screen.getByRole("menuitem", { name: "Sign out" }));
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        expect.stringContaining("/auth/logout"),
+        expect.objectContaining({ method: "POST" }),
+      );
+    });
   });
 
   it("renders the dashboard with honest empty states", async () => {

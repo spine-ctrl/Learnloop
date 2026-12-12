@@ -76,6 +76,7 @@ class AdminReportSchema(Schema):
     status = fields.String()
     created_at = fields.DateTime(format="iso")
     resolved_by = fields.UUID(allow_none=True)
+    resolved_by_display_name = fields.String(allow_none=True)
     resolved_at = fields.DateTime(format="iso", allow_none=True)
     resolution_note = fields.String(allow_none=True)
 

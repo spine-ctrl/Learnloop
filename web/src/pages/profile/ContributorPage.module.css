@@ -1,0 +1,250 @@
+.page {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: 72rem;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.backLink {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-surface);
+}
+
+.avatar {
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: 0 0 5.5rem;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.tintSky {
+  background: var(--ll-sky);
+}
+
+.tintMint {
+  background: var(--ll-mint);
+}
+
+.tintLilac {
+  background: var(--ll-lilac);
+}
+
+.tintButter {
+  background: var(--ll-butter);
+}
+
+.tintPeach {
+  background: var(--ll-peach);
+}
+
+.heroCopy {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 18rem;
+  gap: 0.45rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--ll-muted);
+  font-size: var(--ll-font-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ll-font-page);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.bio {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--ll-muted);
+  overflow-wrap: break-word;
+}
+
+.meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  color: var(--ll-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.meta li {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.3rem;
+  overflow-wrap: break-word;
+}
+
+.resources {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--ll-font-section);
+  overflow-wrap: break-word;
+}
+
+.count {
+  color: var(--ll-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.pager {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ll-muted);
+}
+
+.pagerButton {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--ll-border);
+  border-radius: var(--ll-radius-pill);
+  background: var(--ll-surface);
+  font-weight: 600;
+}
+
+.pagerButton:disabled {
+  opacity: 0.5;
+}
+
+.pagerButton:focus-visible {
+  outline: var(--ll-focus-ring);
+  outline-offset: 2px;
+}
+
+.locked {
+  display: grid;
+  max-width: 30rem;
+  justify-items: center;
+  gap: 0.75rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-aside);
+  text-align: center;
+}
+
+.lockIcon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--ll-surface);
+  place-items: center;
+}
+
+.lockedTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  overflow-wrap: break-word;
+}
+
+.lockedText {
+  margin: 0;
+  color: var(--ll-muted);
+  overflow-wrap: break-word;
+}
+
+.skeletonHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: var(--ll-radius-card);
+  background: var(--ll-surface);
+}
+
+.skeletonLines {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: 0.6rem;
+}
+
+@media (max-width: 719px) {
+  .page {
+    gap: 1.15rem;
+  }
+
+  .hero {
+    padding: 1.25rem;
+  }
+
+  .avatar {
+    width: 4.25rem;
+    height: 4.25rem;
+    flex-basis: 4.25rem;
+    font-size: 1.25rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

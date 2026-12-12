@@ -259,9 +259,11 @@ def test_report_inbox_and_decisions(api) -> None:
 
     expect(patch(api, f"{rb}/{first}", mod, status="dismissed"), 422)
     expect(patch(api, f"{rb}/{first}", mod, status="dismissed", note="   "), 422)
-    expect(
-        patch(api, f"{rb}/{first}", mod, status="dismissed", note="Not a problem."), 200
+    decision = patch(
+        api, f"{rb}/{first}", mod, status="dismissed", note="Not a problem."
     )
+    expect(decision, 200)
+    assert decision.get_json()["data"]["resolved_by_display_name"] == "Aisha"
     report = get_report(first)
     assert (report.status, report.resolution_note) == ("dismissed", "Not a problem.")
     assert str(report.resolved_by) == mod and report.resolved_at is not None

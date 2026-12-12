@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  formatBytes,
   formatCount,
   formatDate,
   formatFullCount,
@@ -36,5 +37,12 @@ describe("format helpers", () => {
     expect(formatResourceCount(0)).toBe("0 resources");
     expect(formatResourceCount(1)).toBe("1 resource");
     expect(formatResourceCount(2)).toBe("2 resources");
+  });
+
+  it("shows file sizes in readable units", () => {
+    expect(formatBytes(null)).toBe("Unknown size");
+    expect(formatBytes(512)).toBe("512 B");
+    expect(formatBytes(2048)).toBe("2 KB");
+    expect(formatBytes(2 * 1024 * 1024)).toBe("2.0 MB");
   });
 });

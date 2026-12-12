@@ -61,6 +61,7 @@ class Profile(Base):
     locality: Mapped[str | None] = mapped_column(String(80))
     school: Mapped[str | None] = mapped_column(String(120))
     avatar_tint: Mapped[str] = mapped_column(String(20), nullable=False, default="sky")
+    updates_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text("now()")
     )

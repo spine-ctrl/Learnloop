@@ -5,12 +5,19 @@ built one stage at a time from `BLUEPRINT-SUMMARY.md` and `design/DESIGN.md`.
 
 ## Current stage
 
-Stage B6: admin API, announcements, feedback and the API contract. The API still
-supports the B3 upload lifecycle, B4 search, and B5 library and moderation. It
-now also exposes admin analytics, user controls, announcements, a feedback
-inbox, category management, public contributor pages, process probes, and a
-generated OpenAPI document covering every endpoint. See `API.md` for the client
-contract.
+Stage C10: admin part 1. Staff get an overview with workload tiles, a 14-day
+views and downloads chart, content gaps and top lists; a role-gated moderation
+queue with status tabs and a review dialog containing a checklist, reason and
+note; and a reports inbox with status filters, resolve/dismiss decisions,
+hide/remove actions, stored decision metadata and an admin-only audit panel.
+The moderation and reports cards stack cleanly on mobile. The contributor
+profiles, settings, updates timeline and feedback dialog from C9 remain, as do
+the library from C8, the upload wizard and my uploads from C7, the resource page
+from C6 and Explore and Topics from C5. The API still supports
+the B3 upload lifecycle, B4 search, B5 library and moderation, admin analytics,
+user controls, announcements, a feedback inbox, category management, public
+contributor pages, process probes, and a generated OpenAPI document covering
+every endpoint. See `API.md` for the client contract.
 
 ## Requirements
 
@@ -84,6 +91,26 @@ If the login page still says the email or password is incorrect, check that
 run `make seed-demo` again. Repeated failed attempts are rate limited: wait 60
 seconds after five failures from one address, or run `make seed-demo` to clear
 the 15-minute lock caused by five wrong passwords.
+
+## Varied sample data
+
+For Explore filters, pagination, reports and moderation screens, load the larger
+development data set:
+
+```bash
+make sample-data
+```
+
+It creates 36 resources across every subject and file type, pending and rejected
+uploads, reviews, saved items, collections, reports, feedback and announcements.
+It also creates three role accounts:
+
+- Student: `student@learnloop.test` / `StudentPass123!`
+- Moderator: `moderator@learnloop.test` / `ModeratorPass123!`
+- Admin: `admin@learnloop.test` / `AdminPass123!`
+
+`make sample-data` refuses to run outside `FLASK_ENV=development` and is safe to
+run again.
 
 ## Check
 

@@ -1,6 +1,6 @@
 PYTHON := $(CURDIR)/.venv/bin/python
 
-.PHONY: setup check migrate seed seed-demo run-api run-web
+.PHONY: setup check migrate seed seed-demo sample-data run-api run-web
 
 setup:
 	./scripts/setup.sh
@@ -16,6 +16,9 @@ seed:
 
 seed-demo:
 	$(PYTHON) scripts/seed_demo.py
+
+sample-data:
+	$(PYTHON) scripts/dev_sample_data.py
 
 run-api:
 	cd backend && $(PYTHON) -m flask --app app:create_app run --debug --port 5000

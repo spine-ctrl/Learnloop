@@ -1,0 +1,61 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.typeChip {
+  position: relative;
+  display: inline-flex;
+}
+
+.typeChip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.typeChip span {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 1rem;
+  border-radius: var(--ll-radius-pill);
+  background: var(--ll-field);
+  font-weight: 600;
+}
+
+.typeChip input:checked + span {
+  background: var(--ll-chrome);
+  color: var(--ll-on-chrome);
+}
+
+.typeChip input:focus-visible + span {
+  outline: var(--ll-focus-ring);
+  outline-offset: 2px;
+}
+
+.serverError {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--ll-radius-block);
+  background: var(--ll-danger-bg);
+  color: var(--ll-danger);
+}

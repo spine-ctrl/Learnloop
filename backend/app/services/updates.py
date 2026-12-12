@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timezone
 from uuid import UUID
 
 from sqlalchemy import func, select
 
 from app.core.pagination import pagination_meta
 from app.db import session_scope
-from app.models import ModerationAction, Resource, User
+from app.models import ModerationAction, Profile, Resource, User
 from app.services import announcements
 
 TITLES = {
@@ -27,6 +27,7 @@ TYPES = {
     "restore": "moderation",
 }
 PRIORITY = {"announcement": 0, "review": 1, "moderation": 2, "milestone": 3}
+UPDATE_TYPES = ("announcement", "review", "moderation", "milestone")
 
 
 def serialize(action: ModerationAction, resource: Resource) -> dict:
@@ -138,9 +139,34 @@ def recent_updates(user_id: UUID, limit: int = 5) -> list[dict]:
     return collect_updates(user_id)[:limit]
 
 
-def list_updates(user_id: UUID, page: int, page_size: int) -> tuple[list[dict], dict]:
+def list_updates(
+    user_id: UUID, page: int, page_size: int, update_type: str | None = None
+) -> tuple[list[dict], dict]:
     items = collect_updates(user_id)
+    if update_type:
+        items = [item for item in items if item["type"] == update_type]
     start = (page - 1) * page_size
     return items[start : start + page_size], pagination_meta(
         page, page_size, len(items)
     )
+
+
+def unseen_count(user_id: UUID) -> int:
+    items = collect_updates(user_id)
+    with session_scope() as database_session:
+        seen_at = database_session.scalar(
+            select(Profile.updates_seen_at).where(Profile.user_id == user_id)
+        )
+    if seen_at is None:
+        return len(items)
+    seen_date = seen_at.date()
+    return sum(1 for item in items if date.fromisoformat(item["date"]) > seen_date)
+
+
+def mark_seen(user_id: UUID) -> None:
+    with session_scope() as database_session:
+        profile = database_session.get(Profile, user_id)
+        if profile is None:
+            return
+        profile.updates_seen_at = datetime.now(timezone.utc)
+        database_session.commit()

@@ -209,6 +209,11 @@ def serialize_admin_report(database_session, report: Report) -> dict:
             database_session, report.reporter_id
         ),
         "resolved_by": report.resolved_by,
+        "resolved_by_display_name": owner_display_name(
+            database_session, report.resolved_by
+        )
+        if report.resolved_by
+        else None,
         "resolved_at": report.resolved_at,
         "resolution_note": report.resolution_note,
     }

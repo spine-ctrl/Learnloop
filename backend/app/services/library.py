@@ -98,19 +98,29 @@ def set_study_status(user_id: UUID, resource_id: UUID, status: str) -> dict:
     return {"status": status, "studied_at": values["studied_at"]}
 
 
-def list_saved(user_id: UUID, page: int, page_size: int) -> tuple[list[dict], dict]:
+def list_saved(
+    user_id: UUID, page: int, page_size: int, study_status: str | None = None
+) -> tuple[list[dict], dict]:
     with session_scope() as database_session:
+        join_condition = and_(
+            StudyStatus.user_id == SavedItem.user_id,
+            StudyStatus.resource_id == SavedItem.resource_id,
+        )
+        filters = [SavedItem.user_id == user_id]
+        if study_status == "studied":
+            filters.append(StudyStatus.status == "studied")
+        elif study_status == "not_studied":
+            filters.append(
+                func.coalesce(StudyStatus.status, "not_studied") != "studied"
+            )
         total = int(
             database_session.scalar(
                 select(func.count())
                 .select_from(SavedItem)
-                .where(SavedItem.user_id == user_id)
+                .outerjoin(StudyStatus, join_condition)
+                .where(*filters)
             )
             or 0
-        )
-        join_condition = and_(
-            StudyStatus.user_id == SavedItem.user_id,
-            StudyStatus.resource_id == SavedItem.resource_id,
         )
         rows = database_session.execute(
             select(
@@ -122,7 +132,7 @@ def list_saved(user_id: UUID, page: int, page_size: int) -> tuple[list[dict], di
             .join(Resource, Resource.id == SavedItem.resource_id)
             .outerjoin(Category, Category.id == Resource.category_id)
             .outerjoin(StudyStatus, join_condition)
-            .where(SavedItem.user_id == user_id)
+            .where(*filters)
             .order_by(SavedItem.saved_at.desc(), Resource.id)
             .limit(page_size)
             .offset((page - 1) * page_size)

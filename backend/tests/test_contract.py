@@ -68,6 +68,8 @@ EXPECTED = {
     ("GET", "/api/v1/collections/share/{}"),
     ("GET", "/api/v1/me/uploads"),
     ("GET", "/api/v1/me/dashboard"),
+    ("GET", "/api/v1/me/updates/count"),
+    ("POST", "/api/v1/me/updates/seen"),
     ("GET", "/api/v1/me/updates"),
     ("GET", "/api/v1/announcements"),
     ("GET", "/api/v1/contributors/top"),
